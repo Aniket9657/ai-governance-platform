@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProjectQueryResponse",
+  "description": "Structured response format for project queries per Section 15 of the platform specification",
+  "type": "object",
+  "properties": {
+    "project_summary": {
+      "type": "object",
+      "properties": {
+        "project_name": { "type": ["string", "null"] },
+        "project_id": { "type": ["string", "null"] },
+        "scheme": { "type": ["string", "null"] },
+        "sector": { "type": ["string", "null"] },
+        "state": { "type": ["string", "null"] },
+        "district": { "type": ["string", "null"] },
+        "implementing_status": { "type": ["string", "null"] }
+      }
+    },
+    "financial_details": {
+      "type": "object",
+      "properties": {
+        "original_budget": { "type": ["number", "null"] },
+        "revised_budget": { "type": ["number", "null"] },
+        "expenditure": { "type": ["number", "null"] },
+        "funding_split": { "type": ["string", "null"] },
+        "financial_source_references": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "administrative_hierarchy": {
+      "type": "object",
+      "properties": {
+        "union_government": { "type": ["string", "null"] },
+        "ministry": { "type": ["string", "null"] },
+        "department": { "type": ["string", "null"] },
+        "state_authority": { "type": ["string", "null"] },
+        "district_authority": { "type": ["string", "null"] },
+        "executing_agency": { "type": ["string", "null"] },
+        "contractor": { "type": ["string", "null"] }
+      }
+    },
+    "project_progress": {
+      "type": "object",
+      "properties": {
+        "completion_percentage": { "type": ["number", "null"] },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "status": { "type": "string" },
+              "target_date": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "delay_indicators": { "type": ["string", "null"] },
+        "revised_deadline": { "type": ["string", "null"] }
+      }
+    },
+    "supporting_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_name": { "type": "string" },
+          "document_type": { "type": "string" },
+          "trust_tier": { "type": "string", "enum": ["high", "medium", "low"] },
+          "page_reference": { "type": ["string", "null"] },
+          "retrieval_timestamp": { "type": "string" }
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "properties": {
+        "retrieval_confidence": { "type": "number" },
+        "ocr_confidence": { "type": ["number", "null"] },
+        "source_trust_confidence": { "type": "number" },
+        "contradiction_flags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}
